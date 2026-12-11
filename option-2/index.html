@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucas Saves! | Goalie #95 — Fresh Ice Editorial</title>
+  <meta name="description" content="Lucas Frey (#95) Goalie Recruiting & Player Profile — Schedule, Stats, Awards, Teams, Equipment Guide, and Highlights.">
+  <link rel="icon" type="image/jpeg" href="../assets/images/favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Oswald:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Concept Switcher -->
+  <div class="preview-strip" id="previewStrip">
+    <div class="wrap preview-row">
+      <a href="../index.html" class="preview-back">← All 3 Concepts</a>
+      <div class="preview-tabs" role="navigation" aria-label="Switch Design Option">
+        <a href="../option-1/index.html" class="preview-tab">1 · Arena Night</a>
+        <a href="index.html" class="preview-tab active">2 · Fresh Ice</a>
+        <a href="../option-3/index.html" class="preview-tab">3 · The Crease</a>
+      </div>
+      <button type="button" class="preview-hide" id="hidePreview" aria-label="Dismiss preview switcher">×</button>
+    </div>
+  </div>
+
+  <!-- Desktop Top Nav -->
+  <header class="topbar" id="top">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="logo-lockup">
+        <img src="../assets/images/logo-lexington.jpg" alt="Lucas Frey goalie photo">
+        <div>
+          <span class="logo-title">LUCAS SAVES!</span>
+          <span class="logo-meta">GOALTENDER #95 · HIGHLAND, IL</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#home">Profile</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#stats">Stats &amp; Awards</a>
+        <a href="#about">Story</a>
+        <a href="#teams">Teams</a>
+        <a href="#gear">Gear Guide</a>
+        <a href="#donate">DAWG Nation</a>
+        <a href="#contact" class="nav-btn">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Editorial Hero Dossier -->
+    <section class="dossier-hero" id="home">
+      <div class="wrap hero-layout">
+        <div class="hero-left">
+          <div class="kicker">PLAYER PROFILE &amp; SHOWCASE · CLASS OF 2030</div>
+          <h1>CHASING EXCELLENCE <span>IN NET.</span></h1>
+          <p class="intro-copy">
+            My name is Lucas and this is my story. I am striving to become the best hockey goalie that I can be. I really enjoy making new friends and playing the sport that I love. Please follow me on my journey at <strong>www.LucasSaves.com</strong>.
+          </p>
+
+          <div class="cta-row">
+            <a href="https://www.youtube.com/@lucassaves" target="_blank" rel="noopener noreferrer" class="btn btn-navy">
+              ▶ Full Highlight Reels
+            </a>
+            <a href="https://www.youtube.com/@lucassaves/shorts" target="_blank" rel="noopener noreferrer" class="btn btn-red">
+              ⚡ My Favorite Saves
+            </a>
+            <a href="#schedule" class="btn btn-ghost">
+              View 33-Game Schedule
+            </a>
+          </div>
+
+          <!-- Recruiting Vitals Table -->
+          <div class="vitals-strip" id="vitalsStrip"></div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-collage">
+            <figure class="collage-card main-shot">
+              <img src="../assets/images/hero-edwardsville.jpg" alt="JV Bulldog game in Edwardsville, IL">
+              <figcaption>JV Bulldog Game · Edwardsville, IL</figcaption>
+            </figure>
+            <figure class="collage-card side-shot">
+              <img src="../assets/images/hero-nashville.jpg" alt="At a tournament in Nashville, TN">
+              <figcaption>Nashville Tournament</figcaption>
+            </figure>
+          </div>
+          <div class="next-up-box" id="nextUpBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="rink-divider" aria-hidden="true"></div>
+
+    <!-- Social Channels Band -->
+    <section class="section section-tint">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">MY LINKS &amp; MEDIA</span>
+            <h2>Follow My Journey</h2>
+          </div>
+          <p class="sec-sub">Watch game-day saves, full reels, and tournament photography across YouTube, TikTok, and Instagram.</p>
+        </div>
+        <div class="media-grid" id="mediaGrid"></div>
+      </div>
+    </section>
+
+    <!-- Month-Grouped Schedule -->
+    <section class="section" id="schedule">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">2026–2027 GAME CALENDAR</span>
+            <h2>Upcoming Schedule</h2>
+          </div>
+          <div class="pill-filters" id="monthFilters" role="tablist" aria-label="Filter schedule by team">
+            <button type="button" class="pill active" data-team="all">All Teams (33)</button>
+            <button type="button" class="pill" data-team="varsity">HHS Varsity</button>
+            <button type="button" class="pill" data-team="jv">HHS JV</button>
+            <button type="button" class="pill" data-team="affton">Affton 16U A1</button>
+          </div>
+        </div>
+
+        <div class="months-wrap" id="monthsWrap"></div>
+      </div>
+    </section>
+
+    <!-- Club Stats & Honors -->
+    <section class="section section-tint" id="stats">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">NUMBERS &amp; RECOGNITION</span>
+            <h2>My Accomplishments &amp; Stats</h2>
+          </div>
+        </div>
+
+        <div class="stat-ledger" id="statLedger"></div>
+        <div class="honors-grid" id="honorsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Editorial About Me -->
+    <section class="section" id="about">
+      <div class="wrap editorial-grid">
+        <div class="editorial-media">
+          <img src="../assets/images/about-lucas.jpg" alt="Lucas Frey player feature photo">
+          <blockquote class="pull-quote">
+            “Whether I am on the ice, in a deer stand, or in the stands of an arena, there is always a new skill to master and a memory to be made.”
+            <cite>— Lucas Frey, #95</cite>
+          </blockquote>
+        </div>
+        <div class="editorial-copy">
+          <span class="sec-kicker">ALL ABOUT ME</span>
+          <h2>The Goalie Behind #95</h2>
+          <div id="storyText"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vertical Career Timeline -->
+    <section class="section section-tint" id="teams">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">2020 – PRESENT</span>
+            <h2>Teams I Have Played For</h2>
+          </div>
+          <p class="sec-sub">Nine clubs across Missouri and Illinois ice and roller hockey—each shaping my game in net.</p>
+        </div>
+        <div class="timeline" id="teamTimeline"></div>
+      </div>
+    </section>
+
+    <!-- Expandable Equipment Guide -->
+    <section class="section" id="gear">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">EQUIPMENT &amp; BUYER'S GUIDE</span>
+            <h2>All About Goalie Equipment &amp; What I Use</h2>
+          </div>
+        </div>
+
+        <div class="gear-header-grid">
+          <div class="gear-summary-box" id="gearSummaryBox"></div>
+          <div class="gear-photo-pair">
+            <img src="../assets/images/gear-cover.jpg" alt="Lucas Frey in goalie equipment">
+            <img src="../assets/images/gear-mask.jpg" alt="Goalie mask detail">
+          </div>
+        </div>
+
+        <div class="accordion-list" id="gearAccordion"></div>
+
+        <div class="care-box" id="careBox"></div>
+      </div>
+    </section>
+
+    <!-- DAWG Nation Impact -->
+    <section class="section section-tint" id="donate">
+      <div class="wrap">
+        <div class="charity-card" id="charityCard"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-row" id="footerRow"></div>
+    <div class="wrap footer-legal">
+      <span>Lucas Saves! · Highland, IL · www.LucasSaves.com</span>
+      <a href="../index.html">Compare All 3 Redesign Concepts →</a>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Tab Bar -->
+  <nav class="mobile-tabbar" aria-label="Mobile Bottom Navigation">
+    <a href="#home" class="tab-item">
+      <span class="tab-icon">🏠</span>
+      <span>Home</span>
+    </a>
+    <a href="#schedule" class="tab-item">
+      <span class="tab-icon">📅</span>
+      <span>Schedule</span>
+    </a>
+    <a href="#stats" class="tab-item">
+      <span class="tab-icon">🏆</span>
+      <span>Stats</span>
+    </a>
+    <a href="#gear" class="tab-item">
+      <span class="tab-icon">🥅</span>
+      <span>Gear</span>
+    </a>
+    <button type="button" class="tab-item tab-more-btn" id="moreSheetBtn" aria-expanded="false" aria-controls="moreSheet">
+      <span class="tab-icon">☰</span>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Mobile "More" Slide-up Sheet -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <div class="more-sheet" id="moreSheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">Explore Lucas Saves!</div>
+    <div class="sheet-links">
+      <a href="#about">All About Me</a>
+      <a href="#teams">Teams I Have Played For (9)</a>
+      <a href="#donate">Support DAWG Nation</a>
+      <a href="#contact">Contact Corey &amp; Lucas</a>
+      <a href="https://www.youtube.com/@lucassaves" target="_blank" rel="noopener noreferrer">YouTube Channel ↗</a>
+      <a href="../index.html">← Switch Design Concept</a>
+    </div>
+    <button type="button" class="btn btn-navy btn-full" id="closeSheetBtn">Close Menu</button>
+  </div>
+
+  <script src="../data/site-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

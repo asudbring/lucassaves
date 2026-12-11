@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucas Saves! | Goalie #95 — The Crease Varsity Bento</title>
+  <meta name="description" content="Lucas Frey (#95) — Hockey Goaltender, Highlight Reels, Schedule, Gear Bag, Awards, and Team History.">
+  <link rel="icon" type="image/jpeg" href="../assets/images/favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Concept Switcher -->
+  <div class="switcher-bar" id="switcherBar">
+    <div class="shell switcher-inner">
+      <a href="../index.html" class="sw-back">← All 3 Concepts</a>
+      <div class="sw-pills" role="navigation" aria-label="Switch Design Option">
+        <a href="../option-1/index.html" class="sw-pill">1 · Arena Night</a>
+        <a href="../option-2/index.html" class="sw-pill">2 · Fresh Ice</a>
+        <a href="index.html" class="sw-pill active">3 · The Crease</a>
+      </div>
+      <button type="button" class="sw-close" id="swClose" aria-label="Hide switcher">×</button>
+    </div>
+  </div>
+
+  <!-- Floating Pill Navbar -->
+  <div class="nav-shell">
+    <header class="pill-nav" id="top">
+      <a href="#top" class="pill-brand">
+        <img src="../assets/images/logo-lexington.jpg" alt="Lucas Frey goalie photo">
+        <span>LUCAS SAVES! <em>#95</em></span>
+      </a>
+
+      <nav class="pill-links" aria-label="Primary Navigation">
+        <a href="#bento">Home</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#cards">Awards</a>
+        <a href="#bag">Gear Bag</a>
+        <a href="#teams">Teams</a>
+        <a href="#about">About</a>
+        <a href="#donate" class="pill-donate">Donate</a>
+      </nav>
+
+      <button type="button" class="pill-menu-btn" id="openOverlay" aria-expanded="false" aria-controls="mobileOverlay" aria-label="Open Menu">
+        Menu ☰
+      </button>
+    </header>
+  </div>
+
+  <!-- Fullscreen Mobile Overlay Menu -->
+  <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true">
+    <div class="overlay-top">
+      <span class="overlay-brand">LUCAS SAVES! · #95</span>
+      <button type="button" class="overlay-close" id="closeOverlay" aria-label="Close Menu">×</button>
+    </div>
+    <nav class="overlay-links" aria-label="Mobile Navigation">
+      <a href="#bento">Dashboard &amp; Highlights</a>
+      <a href="#schedule">Game Schedule (33)</a>
+      <a href="#cards">Stats &amp; Trading Cards</a>
+      <a href="#bag">What's In My Gear Bag</a>
+      <a href="#teams">Teams Played For (9)</a>
+      <a href="#about">All About Me</a>
+      <a href="#donate">DAWG Nation Foundation</a>
+      <a href="#contact">Contact &amp; Socials</a>
+    </nav>
+    <div class="overlay-foot">
+      <a href="../index.html" class="btn btn-gold btn-block">← View All 3 Concepts</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Asymmetric Bento Hero Dashboard -->
+    <section class="bento-section" id="bento">
+      <div class="shell">
+        <div class="bento-grid">
+          <!-- Primary Hero Tile -->
+          <div class="tile tile-hero">
+            <div class="hero-copy">
+              <span class="varsity-badge">CHASING EXCELLENCE IN NET · HIGHLAND, IL</span>
+              <h1>LUCAS <span>SAVES!</span></h1>
+              <p>
+                My name is Lucas and this is my story. I am striving to become the best hockey goalie that I can be. I really enjoy making new friends and playing the sport that I love.
+              </p>
+              <div class="hero-btns">
+                <a href="https://www.youtube.com/@lucassaves" target="_blank" rel="noopener noreferrer" class="btn btn-gold">▶ Full Highlight Reels</a>
+                <a href="https://www.youtube.com/@lucassaves/shorts" target="_blank" rel="noopener noreferrer" class="btn btn-crimson">⚡ My Favorite Saves</a>
+              </div>
+            </div>
+            <div class="hero-portrait">
+              <img src="../assets/images/hero-edwardsville.jpg" alt="JV Bulldog game in Edwardsville, IL">
+              <span class="jersey-tag">#95</span>
+            </div>
+          </div>
+
+          <!-- Next Game Spotlight Tile -->
+          <div class="tile tile-next" id="bentoNextGame"></div>
+
+          <!-- Save % Stat Tile -->
+          <div class="tile tile-stat">
+            <span class="mono-tag">AFFTON 16U A1 · YTD</span>
+            <div class="big-stat">.900</div>
+            <p>Save Percentage · 93 Shots Faced · 0:00 PIM</p>
+            <a href="#cards" class="tile-link">Full Stats &amp; Awards →</a>
+          </div>
+
+          <!-- Tournament Action / Follow Tile -->
+          <div class="tile tile-media">
+            <img src="../assets/images/hero-nashville.jpg" alt="At a tournament in Nashville, TN">
+            <div class="tile-media-body">
+              <span class="mono-tag">FOLLOW MY JOURNEY</span>
+              <h3>YouTube · TikTok · Instagram</h3>
+              <div class="mini-social-row" id="miniSocialRow"></div>
+            </div>
+          </div>
+
+          <!-- DAWG Nation Quick Tile -->
+          <div class="tile tile-charity">
+            <span class="mono-tag">COMMUNITY CAUSE</span>
+            <h3>DAWG Nation Hockey Foundation</h3>
+            <p>Supporting hockey players and families through injury, illness, and loss.</p>
+            <a href="#donate" class="btn btn-navy btn-sm">Please Consider Donating →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="varsity-stripe" aria-hidden="true"></div>
+
+    <!-- Searchable & Filterable Schedule -->
+    <section class="section" id="schedule">
+      <div class="shell">
+        <div class="section-header">
+          <div>
+            <span class="mono-kicker">2026–2027 SEASON SLATE</span>
+            <h2>Game Schedule</h2>
+          </div>
+          <div class="sched-controls">
+            <input type="search" id="schedSearch" class="search-input" placeholder="Search opponent or rink..." aria-label="Search schedule">
+            <div class="chip-row" id="schedChips" role="tablist" aria-label="Filter schedule">
+              <button type="button" class="chip active" data-key="all">All (33)</button>
+              <button type="button" class="chip" data-key="varsity">Varsity</button>
+              <button type="button" class="chip" data-key="jv">JV</button>
+              <button type="button" class="chip" data-key="affton">Affton 16U</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="games-grid" id="gamesGrid"></div>
+        <div class="center-cta">
+          <button type="button" class="btn btn-navy" id="schedExpandBtn">Show All 33 Games</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats + Trading-Card Awards -->
+    <section class="section section-dark" id="cards">
+      <div class="shell">
+        <div class="section-header">
+          <div>
+            <span class="mono-kicker gold">PLAYER CARD &amp; HONORS</span>
+            <h2>Accomplishments &amp; Stats</h2>
+          </div>
+        </div>
+
+        <div class="stats-ribbon" id="statsRibbon"></div>
+        <div class="trading-grid" id="tradingGrid"></div>
+      </div>
+    </section>
+
+    <!-- What's In My Bag (Interactive Cards + Modal) -->
+    <section class="section" id="bag">
+      <div class="shell">
+        <div class="section-header">
+          <div>
+            <span class="mono-kicker">WHAT'S IN MY BAG</span>
+            <h2>Goalie Equipment &amp; Review Guide</h2>
+          </div>
+          <p class="header-desc">Tap any piece of gear to inspect Lucas's recommended model, sizing &amp; fit tips, and product links.</p>
+        </div>
+
+        <div class="bag-showcase">
+          <div class="bag-lead-card">
+            <img src="../assets/images/gear-cover.jpg" alt="Lucas Frey in goalie equipment">
+            <div>
+              <h3>Why Gear Matters</h3>
+              <p id="gearIntroText"></p>
+              <div class="pillars-inline" id="pillarsInline"></div>
+            </div>
+          </div>
+          <img src="../assets/images/gear-mask.jpg" alt="Goalie mask close-up" class="bag-mask-photo">
+        </div>
+
+        <div class="bag-grid" id="bagGrid"></div>
+
+        <div class="care-strip" id="careStrip"></div>
+      </div>
+    </section>
+
+    <!-- Filterable Team Badges -->
+    <section class="section section-tinted" id="teams">
+      <div class="shell">
+        <div class="section-header">
+          <div>
+            <span class="mono-kicker">9 CLUBS · ICE &amp; ROLLER</span>
+            <h2>Teams I Have Played For</h2>
+          </div>
+          <div class="chip-row" id="teamFilterChips" role="tablist" aria-label="Filter teams">
+            <button type="button" class="chip active" data-tcat="all">All (9)</button>
+            <button type="button" class="chip" data-tcat="current">Current</button>
+            <button type="button" class="chip" data-tcat="ice">Ice Hockey</button>
+            <button type="button" class="chip" data-tcat="roller">Roller Hockey</button>
+            <button type="button" class="chip" data-tcat="spring">Spring Tourney</button>
+          </div>
+        </div>
+
+        <div class="jersey-grid" id="jerseyGrid"></div>
+      </div>
+    </section>
+
+    <!-- Warm Varsity About Me -->
+    <section class="section" id="about">
+      <div class="shell about-bento">
+        <div class="about-card-photo">
+          <img src="../assets/images/about-lucas.jpg" alt="Lucas Frey story photo">
+          <div class="about-bio-box" id="aboutBioBox"></div>
+        </div>
+        <div class="about-story-card">
+          <span class="mono-kicker">ALL ABOUT ME</span>
+          <h2>Lucas Frey · Highland, IL</h2>
+          <div id="aboutBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAWG Nation Spotlight -->
+    <section class="section section-tinted" id="donate">
+      <div class="shell">
+        <div class="dawg-card" id="dawgCard"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="varsity-footer" id="contact">
+    <div class="shell footer-cols" id="footerCols"></div>
+    <div class="shell footer-base">
+      <span>© LucasSaves.com · Lucas Frey #95</span>
+      <a href="../index.html">Compare All 3 Redesign Options →</a>
+    </div>
+  </footer>
+
+  <!-- Gear Detail Modal -->
+  <div class="modal-backdrop" id="gearModalBackdrop" hidden></div>
+  <div class="gear-modal" id="gearModal" role="dialog" aria-modal="true" aria-labelledby="gearModalTitle" hidden>
+    <div class="modal-head">
+      <div>
+        <span class="mono-kicker" id="gearModalCat"></span>
+        <h3 id="gearModalTitle"></h3>
+      </div>
+      <button type="button" class="modal-close" id="gearModalClose" aria-label="Close modal">×</button>
+    </div>
+    <div class="modal-body" id="gearModalBody"></div>
+  </div>
+
+  <script src="../data/site-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

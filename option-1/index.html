@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucas Saves! | Goalie #95 — Arena Night Edition</title>
+  <meta name="description" content="My name is Lucas and this is my story. Follow Lucas Frey (#95) — highlights, game schedule, stats, awards, goalie gear, and teams.">
+  <link rel="icon" type="image/jpeg" href="../assets/images/favicon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Concept Preview Bar -->
+  <div class="preview-bar" id="previewBar">
+    <div class="preview-inner">
+      <a href="../index.html" class="preview-back">← All 3 Concepts</a>
+      <div class="preview-pills" role="navigation" aria-label="Switch Design Option">
+        <a href="index.html" class="preview-pill active">1 · Arena Night</a>
+        <a href="../option-2/index.html" class="preview-pill">2 · Fresh Ice</a>
+        <a href="../option-3/index.html" class="preview-pill">3 · The Crease</a>
+      </div>
+      <button type="button" class="preview-close" id="closePreviewBar" aria-label="Hide concept switcher">×</button>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <img src="../assets/images/logo-lexington.jpg" alt="Lucas Frey in goal at Lexington, KY" class="brand-logo">
+        <div>
+          <span class="brand-title">LUCAS SAVES!</span>
+          <span class="brand-sub">GOALIE #95 · HIGHLAND, IL</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#highlights">Highlights</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#stats">Stats &amp; Awards</a>
+        <a href="#about">About</a>
+        <a href="#teams">Teams</a>
+        <a href="#gear">Gear</a>
+        <a href="#donate">Donate</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+
+      <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Out Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-brand">LUCAS SAVES! · #95</span>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close Menu">×</button>
+    </div>
+    <nav class="drawer-links" aria-label="Mobile Navigation">
+      <a href="#highlights">Highlights &amp; Socials</a>
+      <a href="#schedule">Game Schedule (33)</a>
+      <a href="#stats">Stats &amp; Trophy Case</a>
+      <a href="#about">All About Me</a>
+      <a href="#teams">Teams Played For (9)</a>
+      <a href="#gear">Goalie Equipment Guide</a>
+      <a href="#donate">Support DAWG Nation</a>
+      <a href="#contact">Contact Corey &amp; Lucas</a>
+    </nav>
+    <div class="drawer-foot">
+      <a href="../index.html" class="btn btn-outline btn-block">← Compare All 3 Concepts</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero Broadcast Section -->
+    <section class="hero" id="highlights">
+      <svg class="crease-bg" viewBox="0 0 800 400" aria-hidden="true">
+        <line x1="0" y1="360" x2="800" y2="360" stroke="rgba(239,68,68,0.28)" stroke-width="3" />
+        <path d="M 240 360 A 160 160 0 0 1 560 360 Z" fill="rgba(56,189,248,0.06)" stroke="rgba(56,189,248,0.28)" stroke-width="3" />
+      </svg>
+      <div class="hero-numeral" aria-hidden="true">95</div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="live-tag">
+            <span class="pulse-dot"></span>
+            CHASING EXCELLENCE IN NET
+          </div>
+          <h1>LUCAS <span>SAVES!</span></h1>
+          <p class="hero-lead">
+            My name is Lucas and this is my story. I am striving to become the best hockey goalie that I can be. I really enjoy making new friends and playing the sport that I love.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://www.youtube.com/@lucassaves" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              ▶ Full Highlight Reels
+            </a>
+            <a href="https://www.youtube.com/@lucassaves/shorts" target="_blank" rel="noopener noreferrer" class="btn btn-red">
+              ⚡ My Favorite Saves
+            </a>
+            <a href="#schedule" class="btn btn-outline">
+              📅 Full Schedule
+            </a>
+          </div>
+
+          <div class="next-game-card" id="nextGameCard"></div>
+        </div>
+
+        <div class="hero-media">
+          <figure class="photo-card photo-main">
+            <img src="../assets/images/hero-edwardsville.jpg" alt="JV Bulldog game in Edwardsville, IL">
+            <figcaption>JV Bulldog Game · Edwardsville, IL</figcaption>
+          </figure>
+          <figure class="photo-card photo-secondary">
+            <img src="../assets/images/hero-nashville.jpg" alt="At a tournament in Nashville, TN">
+            <figcaption>Tournament Action · Nashville, TN</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Broadcast Scoreboard Strip -->
+    <section class="scoreboard" aria-label="Quick Stats">
+      <div class="container score-grid" id="scoreStrip"></div>
+    </section>
+
+    <!-- Social & Video Channels -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">FOLLOW MY JOURNEY</span>
+            <h2>Watch Highlights &amp; Follow Socials</h2>
+          </div>
+          <p class="section-note">Full-length games on YouTube, quick saves on Shorts &amp; TikTok, and game-day photos on Instagram.</p>
+        </div>
+        <div class="socials-grid" id="socialsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Game Schedule -->
+    <section class="section section-alt" id="schedule">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">2026–2027 SEASON</span>
+            <h2>My Game Schedule</h2>
+          </div>
+          <div class="filter-bar" id="scheduleFilters" role="tablist" aria-label="Filter games by team">
+            <button type="button" class="filter-btn active" data-filter="all">All Games (33)</button>
+            <button type="button" class="filter-btn" data-filter="varsity">HHS Varsity</button>
+            <button type="button" class="filter-btn" data-filter="jv">HHS JV</button>
+            <button type="button" class="filter-btn" data-filter="affton">Affton 16U A1</button>
+          </div>
+        </div>
+
+        <div class="schedule-list" id="scheduleList"></div>
+
+        <div class="schedule-more-wrap">
+          <button type="button" class="btn btn-outline" id="toggleScheduleBtn">Show All 33 Games</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats & Accomplishments -->
+    <section class="section" id="stats">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">PERFORMANCE &amp; HONORS</span>
+            <h2>My Accomplishments &amp; Stats</h2>
+          </div>
+        </div>
+
+        <div class="club-stats-panel" id="clubStatsPanel"></div>
+
+        <div class="awards-grid" id="awardsGrid"></div>
+      </div>
+    </section>
+
+    <!-- All About Me -->
+    <section class="section section-alt" id="about">
+      <div class="container about-grid">
+        <div class="about-side">
+          <figure class="about-photo">
+            <img src="../assets/images/about-lucas.jpg" alt="Lucas Frey off the ice and at the rink">
+          </figure>
+          <div class="vitals-card" id="vitalsCard"></div>
+        </div>
+
+        <div class="about-story">
+          <span class="eyebrow">BEHIND THE MASK</span>
+          <h2>All About Me</h2>
+          <div id="aboutParagraphs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teams Played For -->
+    <section class="section" id="teams">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">HOCKEY JOURNEY</span>
+            <h2>Teams I Have Played For</h2>
+          </div>
+          <p class="section-note">From starting in local 10U hockey to competing in 16U A1, High School Varsity/JV, and AAA Roller Hockey.</p>
+        </div>
+        <div class="teams-grid" id="teamsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Gear Locker -->
+    <section class="section section-alt" id="gear">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">IN THE CREASE</span>
+            <h2>Goalie Equipment &amp; What I Use</h2>
+          </div>
+          <p class="section-note">Buying guide, specs, and Lucas's personal setup recommendations for serious goalies.</p>
+        </div>
+
+        <div class="gear-intro-grid">
+          <div class="gear-pillars" id="gearPillars"></div>
+          <div class="gear-photos">
+            <img src="../assets/images/gear-cover.jpg" alt="Lucas Frey in full goalie gear">
+            <img src="../assets/images/gear-mask.jpg" alt="Close-up view of a goalie mask">
+          </div>
+        </div>
+
+        <div class="gear-locker">
+          <div class="gear-tabs" id="gearTabs" role="tablist" aria-label="Goalie Equipment Categories"></div>
+          <div class="gear-panel" id="gearPanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAWG Nation Donation -->
+    <section class="section" id="donate">
+      <div class="container">
+        <div class="donate-banner" id="donateBanner"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid" id="footerGrid"></div>
+    <div class="container footer-bottom">
+      <span>© LucasSaves.com · Lucas Frey #95 · Chasing Excellence in Net</span>
+      <a href="../index.html">View All 3 Design Options</a>
+    </div>
+  </footer>
+
+  <script src="../data/site-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
