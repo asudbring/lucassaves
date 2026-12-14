@@ -1,0 +1,37 @@
+<!--
+  Wix Custom Code Snippet for LucasSaves.com (Option 3 — The Crease)
+  Paste into: Wix Dashboard -> Settings -> Development & integrations -> Custom Code -> + Add Custom Code
+  Placement: Body - start | Pages: All pages (Load code on each new page)
+  IMPORTANT: Replace <YOUR-USERNAME> below with your actual GitHub username before clicking Apply.
+-->
+<style>
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    background: #f6f3ec !important;
+  }
+  #SITE_CONTAINER, #masterPage, [id^="SITE_"], wix-interact-element {
+    display: none !important;
+  }
+  #lucas-saves-frame {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 2147483647 !important;
+    background: #f6f3ec !important;
+  }
+</style>
+<iframe
+  id="lucas-saves-frame"
+  src="https://<YOUR-USERNAME>.github.io/lucassaves/"
+  title="Lucas Saves! | Goalie #95"
+  allow="fullscreen"
+  loading="eager">
+</iframe>

@@ -323,6 +323,6 @@
   // Footer
   document.getElementById("footerCols").innerHTML =
     '<div><h3>LUCAS SAVES! · #95</h3><p>' + U.escapeHTML(D.brand.intro) + '</p></div>' +
-    '<div><h3>Contact Us</h3><a href="mailto:' + U.escapeHTML(D.contact.email) + '">' + U.escapeHTML(D.contact.email) + '</a><a href="' + U.escapeHTML(D.contact.phoneHref) + '">' + U.escapeHTML(D.contact.phone) + '</a><p>' + U.escapeHTML(D.contact.address) + '</p></div>' +
+    '<div><h3>Contact Us</h3><a target="_top" href="mailto:' + U.escapeHTML(D.contact.email) + '">' + U.escapeHTML(D.contact.email) + '</a><a target="_top" href="' + U.escapeHTML(D.contact.phoneHref) + '">' + U.escapeHTML(D.contact.phone) + '</a><p>' + U.escapeHTML(D.contact.address) + '</p></div>' +
     '<div><h3>Follow &amp; Watch</h3>' + D.socials.map(function (s) { return '<a target="_blank" rel="noopener noreferrer" href="' + U.escapeHTML(s.url) + '">' + U.escapeHTML(s.platform + " (" + s.handle + ")") + '</a>'; }).join("") + '</div>';
 })();
