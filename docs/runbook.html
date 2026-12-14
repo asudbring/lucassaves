@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LucasSaves.com — Owner Setup &amp; Maintenance Runbook</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.48in 0.55in 0.52in 0.55in;
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 8.2pt;
+        color: #64748b;
+      }
+      @bottom-left {
+        content: "LucasSaves.com · Owner Setup & Maintenance Runbook";
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 8.2pt;
+        color: #64748b;
+      }
+    }
+
+    :root {
+      --navy: #0d1b2a;
+      --navy-2: #162a40;
+      --gold: #d99b26;
+      --gold-soft: #fef9e7;
+      --crimson: #b91c1c;
+      --crimson-soft: #fef2f2;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --chalk: #f8f6f0;
+      --ink: #1e293b;
+      --muted: #475569;
+      --border: #dce1e8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.44;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    /* Cover / Header Banner */
+    .doc-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      border-bottom: 5px solid var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .doc-banner .kicker {
+      font-size: 8pt;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .doc-banner h1 {
+      margin: 0 0 6px;
+      font-size: 21pt;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .doc-banner p {
+      margin: 0;
+      font-size: 9.8pt;
+      color: #cbd5e1;
+      max-width: 520px;
+    }
+
+    .doc-badge {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(217, 155, 38, 0.55);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+      min-width: 132px;
+      flex-shrink: 0;
+    }
+
+    .doc-badge img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      margin: 0 auto 6px;
+      display: block;
+    }
+
+    .doc-badge strong {
+      display: block;
+      font-size: 10pt;
+      color: var(--gold);
+    }
+
+    .doc-badge span {
+      font-size: 8pt;
+      color: #e2e8f0;
+    }
+
+    /* Headings & Sections */
+    .part-header {
+      margin: 14px 0 8px;
+      padding: 7px 12px;
+      background: var(--navy);
+      color: #ffffff;
+      border-left: 5px solid var(--gold);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .part-header h2 {
+      margin: 0;
+      font-size: 12.5pt;
+      letter-spacing: 0.01em;
+    }
+
+    .part-header span {
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h3 {
+      margin: 12px 0 5px;
+      font-size: 10.8pt;
+      color: var(--navy);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 8px;
+    }
+
+    ul, ol {
+      margin: 4px 0 10px;
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      font-size: 8.8pt;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 1px 4px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    pre {
+      font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      font-size: 8.2pt;
+      line-height: 1.42;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 4px solid var(--gold);
+      margin: 6px 0 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Callouts & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 10px 0 12px;
+      break-inside: avoid;
+    }
+
+    .arch-card {
+      background: var(--chalk);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 8px;
+      padding: 10px 11px;
+    }
+
+    .arch-card strong {
+      display: block;
+      font-size: 9.5pt;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .arch-card p {
+      margin: 0;
+      font-size: 8.8pt;
+      color: var(--muted);
+    }
+
+    .callout {
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 8px 0 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .callout-danger {
+      background: var(--crimson-soft);
+      border: 1.5px solid #fca5a5;
+      border-left: 5px solid var(--crimson);
+    }
+
+    .callout-danger .title {
+      color: var(--crimson);
+      font-weight: 800;
+      font-size: 9.8pt;
+      margin-bottom: 4px;
+    }
+
+    .callout-gold {
+      background: var(--gold-soft);
+      border: 1px solid #fcd34d;
+      border-left: 5px solid var(--gold);
+    }
+
+    .callout-gold .title {
+      color: #92400e;
+      font-weight: 800;
+      font-size: 9.5pt;
+      margin-bottom: 3px;
+    }
+
+    .callout-info {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-left: 5px solid #1d4ed8;
+    }
+
+    .callout-info .title {
+      color: #1e3a8a;
+      font-weight: 800;
+      font-size: 9.5pt;
+      margin-bottom: 3px;
+    }
+
+    /* Step Cards */
+    .step-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      margin-bottom: 7px;
+      background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 10pt;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 8.5pt;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 8.8pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 7px 8px;
+      font-weight: 700;
+      font-size: 8.3pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .badge-keep {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 800;
+      font-size: 7.5pt;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid #86efac;
+    }
+
+    .badge-edit {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 800;
+      font-size: 7.5pt;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid #fcd34d;
+    }
+
+    .badge-replace {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 800;
+      font-size: 7.5pt;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid #fca5a5;
+    }
+
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .checklist li::before {
+      content: "☐ ";
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      break-inside: avoid;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Banner -->
+  <header class="doc-banner">
+    <div>
+      <div class="kicker">LUCASSAVES.COM · OWNER SETUP &amp; MAINTENANCE RUNBOOK</div>
+      <h1>Taking Over &amp; Running Your New Website</h1>
+      <p>
+        How to fork the <strong>Option 3 (The Crease)</strong> repository into your own GitHub account, replace the old Wix site while keeping <code>lucassaves.com</code> &amp; <code>corey@lucassaves.com</code> at Wix, and update stats, games, and photos anytime.
+      </p>
+    </div>
+    <div class="doc-badge">
+      <img src="../assets/images/logo-lexington.jpg" alt="Lucas Frey #95">
+      <strong>Lucas #95</strong>
+      <span>Option 3 Live</span>
+    </div>
+  </header>
+
+  <!-- Big Picture -->
+  <div class="grid-3">
+    <div class="arch-card">
+      <strong>1. Domain &amp; Email Stay at Wix</strong>
+      <p><code>lucassaves.com</code> stays registered at Wix (paid through Dec 13, 2028) and email forwarding (ImprovMX) keeps delivering <code>corey@lucassaves.com</code>.</p>
+    </div>
+    <div class="arch-card">
+      <strong>2. Website Lives in Your GitHub</strong>
+      <p>You fork the repository into your own GitHub account so you own 100% of the files and can edit text, stats, schedule, and photos directly in your browser.</p>
+    </div>
+    <div class="arch-card">
+      <strong>3. Free Hosting via GitHub Pages</strong>
+      <p>GitHub Pages serves the site at <code>www.lucassaves.com</code> with automatic HTTPS security—meaning you no longer need a paid Wix website hosting plan.</p>
+    </div>
+  </div>
+
+  <div class="callout callout-info">
+    <div class="title">Why We Point Wix DNS to GitHub Pages (Instead of Uploading Files Into Wix)</div>
+    Wix's drag-and-drop website builder does not let you upload a custom HTML/CSS/JavaScript repository from GitHub. By keeping your domain at Wix and pointing its DNS records to GitHub Pages, you get the exact modern <strong>Option 3 (The Crease)</strong> website, free fast hosting, instant edits from GitHub, and zero domain transfer hassle.
+  </div>
+
+  <!-- PART 1 -->
+  <div class="part-header">
+    <h2>Part 1: Create Your GitHub Account &amp; Fork the Repo</h2>
+    <span>~5 Minutes</span>
+  </div>
+
+  <div class="step-box">
+    <div class="step-title"><span class="step-num">1</span> Create a Free GitHub Account (Skip if you already have one)</div>
+    <ol>
+      <li>Go to <code>https://github.com/signup</code> on your computer.</li>
+      <li>Enter your email (for example, <code>corey@lucassaves.com</code>), create a password, and choose a clean username (for example, <code>lucassaves</code> or <code>cfrey64</code>). Remember this username—you will need it below as <code>&lt;YOUR-USERNAME&gt;</code>.</li>
+      <li>Verify your email address and finish the free account setup.</li>
+    </ol>
+  </div>
+
+  <div class="step-box">
+    <div class="step-title"><span class="step-num">2</span> Fork the Repository Into Your Account</div>
+    <ol>
+      <li>While signed in to GitHub, open: <code>https://github.com/asudbring/lucassaves</code></li>
+      <li>Click the <strong>Fork</strong> button in the top-right corner of the page.</li>
+      <li>Make sure <strong>Owner</strong> shows your GitHub username and <strong>Repository name</strong> is <code>lucassaves</code>.</li>
+      <li>Leave <em>"Copy the main branch only"</em> checked and click the green <strong>Create fork</strong> button.</li>
+      <li>You now have your own independent copy at <code>https://github.com/&lt;YOUR-USERNAME&gt;/lucassaves</code>. (Option 3 is already the main site at the root; Options 1 &amp; 2 are safely tucked away inside the <code>archive/</code> folder.)</li>
+    </ol>
+  </div>
+
+  <div class="callout callout-gold">
+    <div class="title">Important: Keep Your Fork "Public"</div>
+    GitHub's free plan only includes free GitHub Pages website hosting for <strong>Public</strong> repositories (do not change it to Private unless you pay for GitHub Pro). Your website is meant to be public anyway, and there are no passwords or private credentials inside the repository.
+  </div>
+
+  <!-- PART 2 -->
+  <div class="part-header">
+    <h2>Part 2: Turn On GitHub Pages on Your Fork</h2>
+    <span>~3 Minutes</span>
+  </div>
+
+  <div class="step-box">
+    <div class="step-title"><span class="step-num">3</span> Enable Website Hosting in GitHub</div>
+    <ol>
+      <li>In your forked repository (<code>https://github.com/&lt;YOUR-USERNAME&gt;/lucassaves</code>), click the <strong>Settings</strong> tab near the top right.</li>
+      <li>In the left sidebar, click <strong>Pages</strong> (under the <em>Code and automation</em> section).</li>
+      <li>Under <strong>Build and deployment</strong>:
+        <ul>
+          <li><strong>Source:</strong> select <code>Deploy from a branch</code></li>
+          <li><strong>Branch:</strong> select <code>main</code> and folder <code>/ (root)</code></li>
+        </ul>
+      </li>
+      <li>Click <strong>Save</strong>.</li>
+      <li>Wait 1–2 minutes, then refresh the Pages screen. A banner at the top will appear: <em>"Your site is live at https://&lt;YOUR-USERNAME&gt;.github.io/lucassaves/"</em>.</li>
+      <li>Click that link and test the site on both your computer and your phone before touching anything in Wix!</li>
+    </ol>
+  </div>
+
+  <!-- PART 3 -->
+  <div class="part-header">
+    <h2>Part 3: Replace the Old Wix Website (Keeping Domain at Wix)</h2>
+    <span>~15 Minutes + DNS Wait</span>
+  </div>
+
+  <div class="callout callout-danger">
+    <div class="title">STOP &amp; READ FIRST — PROTECT YOUR EMAIL (corey@lucassaves.com)</div>
+    Your domain currently uses <strong>ImprovMX</strong> for email forwarding. Inside Wix DNS, you will see <code>MX</code> records and a <code>TXT</code> SPF record. <strong>DO NOT delete or change any MX or TXT records!</strong> Only change the website <code>A</code> and <code>www CNAME</code> records shown in the table below.
+    <br><br>
+    <strong>Keep these exact email records untouched:</strong><br>
+    • <code>MX</code> Priority 10: <code>mx1.improvmx.com</code> &nbsp;|&nbsp; <code>MX</code> Priority 20: <code>mx2.improvmx.com</code><br>
+    • <code>TXT</code> (SPF): <code>v=spf1 include:spf.protection.outlook.com include:spf.improvmx.com -all</code>
+  </div>
+
+  <div class="step-box">
+    <div class="step-title"><span class="step-num">4</span> Back Up Your Current Wix DNS Settings (Screenshot)</div>
+    <ol>
+      <li>Log in to <code>wix.com</code> and open your top-right account menu (or Dashboard) → go to <strong>Domains</strong>.</li>
+      <li>Click the three dots (<strong>•••</strong>) next to <code>lucassaves.com</code> → click <strong>Manage DNS Records</strong>.</li>
+      <li>Take a screenshot of all existing records so you always have a copy of what was there originally.</li>
+    </ol>
+  </div>
+
+  <div class="step-box">
+    <div class="step-title"><span class="step-num">5</span> Unassign lucassaves.com From the Old Wix Site (If Wix Locks the A/CNAME Fields)</div>
+    <p>Wix sometimes locks the <code>A</code> and <code>www CNAME</code> fields while a domain is attached to an active Wix site. If Wix won't let you edit those records in Step 6:</p>
+    <ol>
+      <li>Go back to <strong>Domains</strong> in Wix → click <strong>•••</strong> next to <code>lucassaves.com</code> → click <strong>Unassign from site</strong> (or <strong>Disconnect from site</strong>).</li>
+      <li><strong>Warning:</strong> Never click <em>Delete Domain</em> or <em>Cancel Domain</em>—you are only disconnecting the old Wix webpage from the domain name.</li>
+      <li>Re-open <strong>••• → Manage DNS Records</strong>. The <code>A</code> and <code>CNAME</code> fields will now be editable.</li>
+    </ol>
+  </div>
+
+  <div class="step-box">
+    <div class="step-title"><span class="step-num">6</span> Update the Website DNS Records in Wix</div>
+    <p>In Wix <strong>Manage DNS Records</strong>, update only the <code>A (Host)</code> and <code>CNAME (Aliases)</code> sections to match this table:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Record Type</th>
+          <th>Host Name</th>
+          <th>Value / Points To</th>
+          <th>TTL</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>A (Host)</code></td>
+          <td><code>@</code> (or blank)</td>
+          <td><code>185.199.108.153</code></td>
+          <td>1 Hour</td>
+          <td><span class="badge-replace">Replace 185.230.63.x</span></td>
+        </tr>
+        <tr>
+          <td><code>A (Host)</code></td>
+          <td><code>@</code> (or blank)</td>
+          <td><code>185.199.109.153</code></td>
+          <td>1 Hour</td>
+          <td><span class="badge-edit">Add / Replace</span></td>
+        </tr>
+        <tr>
+          <td><code>A (Host)</code></td>
+          <td><code>@</code> (or blank)</td>
+          <td><code>185.199.110.153</code></td>
+          <td>1 Hour</td>
+          <td><span class="badge-edit">Add / Replace</span></td>
+        </tr>
+        <tr>
+          <td><code>A (Host)</code></td>
+          <td><code>@</code> (or blank)</td>
+          <td><code>185.199.111.153</code></td>
+          <td>1 Hour</td>
+          <td><span class="badge-edit">Add / Replace</span></td>
+        </tr>
+        <tr>
+          <td><code>CNAME</code></td>
+          <td><code>www</code></td>
+          <td><code>&lt;YOUR-USERNAME&gt;.github.io</code></td>
+          <td>1 Hour</td>
+          <td><span class="badge-replace">Replace cdn3.wixdns.net</span></td>
+        </tr>
+        <tr>
+          <td><code>MX</code></td>
+          <td><code>@</code></td>
+          <td><code>10 mx1.improvmx.com</code> / <code>20 mx2.improvmx.com</code></td>
+          <td>Default</td>
+          <td><span class="badge-keep">DO NOT TOUCH</span></td>
+        </tr>
+        <tr>
+          <td><code>TXT</code></td>
+          <td><code>@</code></td>
+          <td><code>v=spf1 include:spf.protection.outlook.com include:spf.improvmx.com -all</code></td>
+          <td>Default</td>
+          <td><span class="badge-keep">DO NOT TOUCH</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:8.6pt;color:#475569;margin:0;">
+      <strong>Note:</strong> Make sure you remove any old Wix <code>185.230.63.171</code> / <code>.107</code> / <code>.186</code> <code>A</code> records so only the four <code>185.199.108–111.153</code> IPs remain. Also double-check that <code>&lt;YOUR-USERNAME&gt;.github.io</code> has <strong>no</strong> <code>https://</code> and <strong>no</strong> <code>/lucassaves</code> at the end!
+    </p>
+  </div>
+
+  <div class="step-box">
+    <div class="step-title"><span class="step-num">7</span> Connect <code>www.lucassaves.com</code> in GitHub Pages &amp; Turn On HTTPS</div>
+    <ol>
+      <li>Go back to your GitHub fork → <strong>Settings → Pages</strong>.</li>
+      <li>Under <strong>Custom domain</strong>, type <code>www.lucassaves.com</code> and click <strong>Save</strong>. (GitHub automatically saves a file named <code>CNAME</code> into your repository.)</li>
+      <li>Wait 10–30 minutes for Wix DNS changes to propagate (occasionally up to 2–4 hours). Refresh the GitHub Pages screen until it shows <strong>DNS check successful</strong>.</li>
+      <li>Once the <strong>Enforce HTTPS</strong> checkbox becomes clickable, check it so visitors always get the secure padlock icon.</li>
+    </ol>
+  </div>
+
+  <div class="step-box">
+    <div class="step-title"><span class="step-num">8</span> Verify Live Site &amp; Cancel Only the Old Wix Website Hosting Plan</div>
+    <ul class="checklist">
+      <li>Open <code>https://www.lucassaves.com</code> on a phone and a PC—verify the new Option 3 site loads with the padlock icon.</li>
+      <li>Open <code>https://lucassaves.com</code> (without <code>www</code>)—verify it automatically forwards to <code>https://www.lucassaves.com</code>.</li>
+      <li>Send a quick test email to <code>corey@lucassaves.com</code> from another email address to confirm inbox delivery works normally.</li>
+      <li><strong>Optional (Save Money):</strong> After everything works smoothly for 24 hours, go to Wix <strong>Billing &amp; Subscriptions → Premium Subscriptions</strong> and turn off auto-renew / cancel <em>only</em> your <strong>Website Plan</strong>. Leave your <strong>Domain Subscription</strong> (<code>lucassaves.com</code>) active!</li>
+    </ul>
+  </div>
+
+  <!-- PART 4 -->
+  <div class="part-header">
+    <h2>Part 4: How to Update Your Website Anytime</h2>
+    <span>No Software Required</span>
+  </div>
+
+  <p>You never need special coding software to update scores, games, teams, awards, bio text, or photos. Almost everything on the site pulls automatically from one organized file: <code>data/site-data.js</code>.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>What You Want to Change</th>
+        <th>File to Edit in GitHub</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Stats, Schedule Games, Awards, Teams, Bio, Gear, Social Links, Donate Link, Contact Info</td>
+        <td><code>data/site-data.js</code></td>
+        <td>Updating stats or adding/removing games automatically updates the hero tile and game counts too!</td>
+      </tr>
+      <tr>
+        <td>Photos &amp; Team Logos</td>
+        <td><code>assets/images/</code> + <code>data/site-data.js</code></td>
+        <td>Upload your new image to <code>assets/images/</code>, then type its filename into <code>data/site-data.js</code>.</td>
+      </tr>
+      <tr>
+        <td>Page Sections / Button Labels</td>
+        <td><code>index.html</code></td>
+        <td>Only needed if you want to rename a section heading or navbar link.</td>
+      </tr>
+      <tr>
+        <td>Colors &amp; Visual Styling</td>
+        <td><code>style.css</code></td>
+        <td>Top 12 lines control the main color variables (<code>--navy</code>, <code>--gold</code>, <code>--crimson</code>, <code>--chalk</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="step-box">
+    <div class="step-title"><span class="step-num">A</span> The 4-Step GitHub Web Editor Workflow</div>
+    <ol>
+      <li>Go to your repo: <code>https://github.com/&lt;YOUR-USERNAME&gt;/lucassaves</code>.</li>
+      <li>Click <strong><code>data</code></strong> → click <strong><code>site-data.js</code></strong>.</li>
+      <li>Click the <strong>Pencil icon (Edit this file)</strong> in the top-right corner of the file box.</li>
+      <li>Make your edits using the templates below → click the green <strong>Commit changes...</strong> button → click <strong>Commit changes</strong> again in the popup. Your live site at <code>www.lucassaves.com</code> updates automatically in 1–2 minutes!</li>
+    </ol>
+  </div>
+
+  <h3>Recipe 1: Update Lucas's Season Stats</h3>
+  <p>In <code>data/site-data.js</code>, search for <code>stats:</code> (Press <code>Ctrl+F</code> or <code>Cmd+F</code> inside the GitHub editor) and update the numbers inside quotes:</p>
+<pre>stats: {
+  club: "Affton Americans 16U A1",
+  items: [
+    { label: "Win / Loss / Tie", value: "5-2-1", shortLabel: "W-L-T" },
+    { label: "YTD Save %", value: ".918", shortLabel: "SAVE %" },
+    { label: "GAA", value: "2.85", shortLabel: "GAA" },
+    { label: "YTD Shots Faced", value: "245", shortLabel: "SHOTS" },
+    { label: "YTD Goals Allowed", value: "20", shortLabel: "GA" },
+    { label: "Penalty Min", value: "0:00", shortLabel: "PIM" },
+  ],
+},</pre>
+  <p style="font-size:8.8pt;color:#475569;"><strong>Tip:</strong> Keep <code>shortLabel</code> unchanged (<code>"SAVE %"</code>, <code>"SHOTS"</code>, <code>"PIM"</code>) so the dark hero stat tile updates automatically alongside the Stats Ribbon.</p>
+
+  <h3>Recipe 2: Add or Remove Games on the Schedule</h3>
+  <p>Search for <code>schedule: [</code> in <code>data/site-data.js</code>. Games display in the order listed here (and the first game in the list automatically appears in the yellow <strong>Next Game</strong> spotlight box at the top of the page—so remove finished games from the top as the season progresses!). To add a game, paste this block inside <code>schedule: [ ... ]</code>:</p>
+<pre>{
+  id: "hhs-varsity-2027-02-15",
+  team: "HHS Bulldogs Varsity",          // Or "HHS Bulldogs JV" or "Affton 16U A1"
+  teamKey: "varsity",                    // MUST be "varsity", "jv", or "affton"
+  opponent: "Vs Triad",
+  dateLabel: "Mon, Feb 15, 2027",
+  monthKey: "2027-02",
+  monthLabel: "February 2027",
+  timeLabel: "7:30 PM – 9:00 PM",
+  startISO: "2027-02-15T19:30:00-06:00", // 24-hour time; -06:00 CST / -05:00 CDT
+  endISO: "2027-02-15T21:00:00-06:00",
+  rink: "R.P. Lumber Center",
+  address: "6289 Tiger Dr, Edwardsville, IL 62025, USA",
+},</pre>
+
+  <h3>Recipe 3: Upload New Photos or Swap Team Logos</h3>
+  <ol>
+    <li>In your GitHub repo, open the <code>assets</code> folder → open <code>images</code>.</li>
+    <li>Click <strong>Add file → Upload files</strong> (top right), drag your photo in, and click <strong>Commit changes</strong>.</li>
+    <li><strong>Best Practices:</strong> Use simple lowercase filenames with hyphens and no spaces (e.g. <code>tourney-chicago-2027.jpg</code>), and keep photos under ~1–2 MB so phones load fast.</li>
+    <li>To display the new photo in an award, team, or profile section, open <code>data/site-data.js</code> and change the image filename (for example, <code>image: PREFIX + "assets/images/tourney-chicago-2027.jpg"</code>). To replace the big hero action photos, swap the filename in <code>index.html</code> (around lines 79 and 97).</li>
+  </ol>
+
+  <!-- Page 4: More Recipes + Safety & Quick Ref -->
+  <div class="page-break"></div>
+
+  <h3>Recipe 4: Add a New Award or Trophy</h3>
+  <p>Upload the award photo to <code>assets/images/</code>, then search for <code>awards: [</code> in <code>data/site-data.js</code> and paste a new block at the top or bottom of the list:</p>
+<pre>{
+  year: "2027",
+  badge: "2027 State Champs",
+  title: "Midwest Bantam Tournament MVP",
+  image: PREFIX + "assets/images/award-2027-mvp.jpg",
+  description: "Stopped 38 of 40 shots in the championship overtime win.",
+},</pre>
+
+  <h3>Recipe 5: Add a New Team</h3>
+  <p>Upload the team logo to <code>assets/images/</code>, then search for <code>teams: [</code> in <code>data/site-data.js</code>:</p>
+<pre>{
+  name: "Team Name Here",
+  season: "27–28 · Current",
+  current: true,                         // true = gold border + appears under "Current" filter
+  category: "ice",                       // "ice", "roller", or "spring"
+  logo: PREFIX + "assets/images/team-new.png",
+  story: "A short paragraph about playing for this team.",
+},</pre>
+
+  <h3>Recipe 6: Update Bio, Age/Height/Weight, Gear, Links, or Contact Info</h3>
+  <ul>
+    <li><strong>Bio &amp; Vitals:</strong> Search <code>profile:</code> in <code>data/site-data.js</code> to update <code>age</code>, <code>height</code>, <code>weight</code>, <code>currentTeams</code>, or any story paragraph inside <code>paragraphs: [ ... ]</code>.</li>
+    <li><strong>Goalie Equipment:</strong> Search <code>gear:</code> to swap recommended mask/pads/skates, reviews, or product URLs.</li>
+    <li><strong>Socials / DAWG Nation / Contact:</strong> Search <code>socials:</code>, <code>donate:</code>, or <code>contact:</code> in <code>data/site-data.js</code>.</li>
+  </ul>
+
+  <div class="callout callout-danger">
+    <div class="title">Syntax Rules &amp; How to Undo a Mistake in 10 Seconds</div>
+    <ul>
+      <li><strong>Keep punctuation intact:</strong> Every text value must stay inside matching quotes (<code>"..."</code>). If your text includes double quotes inside a sentence, use single quotes or put a backslash before it (<code>\"Note\"</code>). Keep commas <code>,</code> at the end of lines inside lists.</li>
+      <li><strong>Always check the Actions tab:</strong> After clicking <em>Commit changes</em>, click the <strong>Actions</strong> tab at the top of your GitHub repo. When the latest <code>pages build and deployment</code> run turns green (✓), refresh your website!</li>
+      <li><strong>If the site ever looks blank after an edit:</strong> That usually means a missing quote or comma in <code>data/site-data.js</code>. You can fix it immediately or roll back: open <code>data/site-data.js</code> → click <strong>History</strong> (top right) → click the previous working version → copy &amp; commit it back, or click <code>&lt;&gt;</code> on the commit and revert.</li>
+    </ul>
+  </div>
+
+  <!-- Quick Reference Cheat Sheet -->
+  <div class="part-header">
+    <h2>Quick Reference Cheat Sheet</h2>
+    <span>Bookmark These Links</span>
+  </div>
+
+  <div class="two-col">
+    <div class="step-box">
+      <div class="step-title">Key URLs</div>
+      <ul style="margin:0;font-size:8.8pt;">
+        <li><strong>Live Website:</strong> <code>https://www.lucassaves.com</code></li>
+        <li><strong>Your GitHub Repo:</strong> <code>https://github.com/&lt;YOUR-USERNAME&gt;/lucassaves</code></li>
+        <li><strong>Original Template Repo:</strong> <code>https://github.com/asudbring/lucassaves</code></li>
+        <li><strong>Data File to Edit:</strong> <code>data/site-data.js</code></li>
+        <li><strong>Images Folder:</strong> <code>assets/images/</code></li>
+        <li><strong>Wix Domain Dashboard:</strong> <code>https://manage.wix.com</code></li>
+      </ul>
+    </div>
+    <div class="step-box">
+      <div class="step-title">DNS Records Summary (At Wix)</div>
+      <ul style="margin:0;font-size:8.8pt;">
+        <li><strong>A (<code>@</code>):</strong> <code>185.199.108.153</code>, <code>.109.153</code>, <code>.110.153</code>, <code>.111.153</code></li>
+        <li><strong>CNAME (<code>www</code>):</strong> <code>&lt;YOUR-USERNAME&gt;.github.io</code></li>
+        <li><strong>MX (Keep!):</strong> <code>10 mx1.improvmx.com</code>, <code>20 mx2.improvmx.com</code></li>
+        <li><strong>TXT SPF (Keep!):</strong> <code>v=spf1 include:spf.protection.outlook.com include:spf.improvmx.com -all</code></li>
+      </ul>
+    </div>
+  </div>
+
+</body>
+</html>

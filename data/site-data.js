@@ -1,6 +1,8 @@
 (function () {
   "use strict";
 
+  const PREFIX = (typeof window !== "undefined" && window.LUCAS_ASSET_PREFIX) ? window.LUCAS_ASSET_PREFIX : "";
+
   const LUCAS_DATA = {
     brand: {
       name: "LUCAS SAVES!",
@@ -8,19 +10,19 @@
       jersey: "95",
       intro:
         "My name is Lucas and this is my story. I am striving to become the best hockey goalie that I can be. I really enjoy making new friends and playing the sport that I love. Please follow me on my journey at www.LucasSaves.com.",
-      logo: "../assets/images/logo-lexington.jpg",
-      favicon: "../assets/images/favicon.jpg",
+      logo: PREFIX + "assets/images/logo-lexington.jpg",
+      favicon: PREFIX + "assets/images/favicon.jpg",
       heroPhotos: [
         {
-          src: "../assets/images/hero-edwardsville.jpg",
+          src: PREFIX + "assets/images/hero-edwardsville.jpg",
           caption: "JV Bulldog game in Edwardsville, IL",
         },
         {
-          src: "../assets/images/hero-nashville.jpg",
+          src: PREFIX + "assets/images/hero-nashville.jpg",
           caption: "At a tournament in Nashville, TN",
         },
         {
-          src: "../assets/images/carshield-spring-2025.jpg",
+          src: PREFIX + "assets/images/carshield-spring-2025.jpg",
           caption: "Carshield AAA Spring League 2025",
         },
       ],
@@ -38,7 +40,7 @@
         "Affton Americans 16U A1",
         "Highland Bulldogs Hockey Club (Varsity & JV)",
       ],
-      photo: "../assets/images/about-lucas.jpg",
+      photo: PREFIX + "assets/images/about-lucas.jpg",
       paragraphs: [
         "For many, hockey is more than just a sport; it is a lifestyle defined by early mornings and high-intensity competition. While the ice rink is where I hone my discipline and teamwork, my life is balanced by a diverse array of interests that take me from the quiet of the woods to the digital battlefields of gaming and the roaring stands of Enterprise Center.",
         "The outdoors provides a necessary contrast to the fast-paced nature of hockey. When I am hunting or fishing, the objective shifts from physical speed to patient observation. Hunting requires a deep connection with the environment and a mastery of stealth, while fishing offers a meditative reprieve where success is measured by persistence. Similarly, trap shooting allows me to refine my hand-eye coordination and focus in a way that mirrors the precision needed for a perfect save, yet it remains a distinct discipline that demands its own brand of mental fortitude.",
@@ -104,7 +106,7 @@
         year: "2024",
         badge: "2024 State Wars Awards",
         title: "Team Missouri Top Goalie Competition Winner",
-        image: "../assets/images/award-state-wars.jpg",
+        image: PREFIX + "assets/images/award-state-wars.jpg",
         description:
           "This was an international roller hockey goalie competition. I faced shooters from many states, Canada, Great Britain, & even Australia!",
       },
@@ -112,7 +114,7 @@
         year: "2025",
         badge: "Yeti Series Champs",
         title: "2025 Yeti Series SmackDown Bantam Champion",
-        image: "../assets/images/award-yeti-series.jpg",
+        image: PREFIX + "assets/images/award-yeti-series.jpg",
         description:
           "My Big Deke Energy spring team won this 14U tournament in St. Louis. I got a shutout in the championship game.",
       },
@@ -120,7 +122,7 @@
         year: "2025",
         badge: "Team Marines Bantam Champs",
         title: "2025 Ice Wars Bantam Champion",
-        image: "../assets/images/award-ice-wars.jpg",
+        image: PREFIX + "assets/images/award-ice-wars.jpg",
         description:
           "This is one of my favorite tournaments of the year. I had been trying for many years to win. It's held every spring in Wisconsin Dells. You are assigned a completely random team so you have to make friends fast and learn to play well with people you don't know.",
       },
@@ -128,7 +130,7 @@
         year: "2025",
         badge: "FZS Kennel Keeper Award",
         title: "2025 FZS Bulldogs Kennel Keeper Award",
-        image: "../assets/images/award-fzs-kennel-keeper.jpg",
+        image: PREFIX + "assets/images/award-fzs-kennel-keeper.jpg",
         description:
           "I received this award for having the highest save percentage (.905) not only for all of Fort Zumwalt South's hockey teams, but also for the entire state of Missouri in roller hockey!",
       },
@@ -605,7 +607,7 @@
         season: "26–27 · Current",
         current: true,
         category: "ice",
-        logo: "../assets/images/team-affton.png",
+        logo: PREFIX + "assets/images/team-affton.png",
         story:
           "16U is open district in Missouri Hockey. I tried out for several different teams and had multiple offers. I chose Affton for a change of scenery and I also liked the spirit of their locker room. I hope to have a fun season with them.",
       },
@@ -614,7 +616,7 @@
         season: "24–25 – Current",
         current: true,
         category: "ice",
-        logo: "../assets/images/team-highland.jpg",
+        logo: PREFIX + "assets/images/team-highland.jpg",
         story:
           "I started on the practice team in the 24–25 season and now for the 25–26 season I am the JV starting goalie (also playing Varsity games). It is a lot of fun playing with all my friends from school. I get to develop my skills against bigger and faster players than I was used to.",
       },
@@ -623,7 +625,7 @@
         season: "2026 Spring Season",
         current: false,
         category: "roller",
-        logo: "../assets/images/team-carshield.png",
+        logo: PREFIX + "assets/images/team-carshield.png",
         story:
           "I was asked to be the goalie for one of the 2026 Carshield Blast tournament teams. We mostly played in the 14U AAA division with one tourney as 16U AA. We went to all 3 14U championship games—though we couldn't pull off the win, I still had a ton of fun and learned a lot!",
       },
@@ -632,7 +634,7 @@
         season: "23–24 / 25–26 Seasons",
         current: false,
         category: "ice",
-        logo: "../assets/images/team-st-peters.png",
+        logo: PREFIX + "assets/images/team-st-peters.png",
         story:
           "I switched to St. Peters Hockey Club in the 23–24 season. It was a big change from the small Twin Bridges club that I left. I have developed SO MUCH since I moved here and have made many new lifelong friends.",
       },
@@ -641,7 +643,7 @@
         season: "2025 Season / Current",
         current: true,
         category: "roller",
-        logo: "../assets/images/team-fzs.png",
+        logo: PREFIX + "assets/images/team-fzs.png",
         story:
           "I was asked to be the goalie for their new roller hockey program and I'm glad I said yes. Even though I don't go to school there, I could play because my school doesn't have a roller team and goalies don't have to enter the draft. I had a great season and made a ton of friends.",
       },
@@ -650,7 +652,7 @@
         season: "2024 & 2025 Seasons",
         current: false,
         category: "roller",
-        logo: "../assets/images/team-power-punishers.jpg",
+        logo: PREFIX + "assets/images/team-power-punishers.jpg",
         story:
           "I started my roller hockey journey here when a former coach asked me to play for them in their spring league. I am grateful for Johnny being patient with me as I adapted to playing roller. I still sub for them and am hopeful to do some tournaments in 2026.",
       },
@@ -659,7 +661,7 @@
         season: "2025 Spring Tournaments",
         current: false,
         category: "spring",
-        logo: "../assets/images/team-bearcats.jpg",
+        logo: PREFIX + "assets/images/team-bearcats.jpg",
         story:
           "I played for the Bearcats AA Mid-West spring tournament team. I made some great friends from all over the country. It was a great experience.",
       },
@@ -668,7 +670,7 @@
         season: "2024 & 2025 Spring Tournaments",
         current: false,
         category: "spring",
-        logo: "../assets/images/team-big-deke.png",
+        logo: PREFIX + "assets/images/team-big-deke.png",
         story:
           "This is a spring tournament team that my dad started for a 3v3 charity tournament. It has evolved into a full spring tournament team that allows me to play with my friends from a lot of the teams I've been on.",
       },
@@ -677,15 +679,15 @@
         season: "20/21 – 22/23 Seasons",
         current: false,
         category: "ice",
-        logo: "../assets/images/team-twin-bridges.png",
+        logo: PREFIX + "assets/images/team-twin-bridges.png",
         story:
           "This team is where I started my ice hockey journey. It is the local club that I had to start with and outgrew.",
       },
     ],
 
     gear: {
-      coverImage: "../assets/images/gear-cover.jpg",
-      maskImage: "../assets/images/gear-mask.jpg",
+      coverImage: PREFIX + "assets/images/gear-cover.jpg",
+      maskImage: PREFIX + "assets/images/gear-mask.jpg",
       intro:
         "When it comes to hockey, the goalie is often seen as the last line of defense. This unique position requires not only skill and agility, but also the right equipment to ensure safety and performance. Proper fit and comfort are essential to performance.",
       pillars: [
@@ -814,7 +816,7 @@
     donate: {
       title: "Support DAWG Nation Hockey Foundation",
       subtitle: "Please Consider Donating",
-      image: "../assets/images/dawg-nation.jpg",
+      image: PREFIX + "assets/images/dawg-nation.jpg",
       description:
         "DAWG Nation does a lot for the hockey community, including one of my previous coaches. From the weekend warrior recovering from a nasty injury or serious illness to the grieving family that has lost a loved one, DAWG Nation Hockey Foundation is always there to help. By providing resources and countless amazing acts of human kindness, they have not only changed the lives of recipients but also the lives of members as well. Their recipients are a diverse group that are all members of the tight-knit part of our hockey community.",
       learnMoreUrl: "https://www.dawgnation.org",

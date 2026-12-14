@@ -3,10 +3,34 @@
   const D = window.LUCAS_DATA;
   const U = window.LUCAS_UTILS;
 
-  const swBar = document.getElementById("switcherBar");
-  const swClose = document.getElementById("swClose");
-  if (swClose && swBar) {
-    swClose.addEventListener("click", function () { swBar.style.display = "none"; });
+  // Dynamic counts & Bento Stat Tile from site-data.js
+  const schedAllChip = document.getElementById("schedAllChip");
+  const teamAllChip = document.getElementById("teamAllChip");
+  const overlaySchedLink = document.getElementById("overlaySchedLink");
+  const overlayTeamsLink = document.getElementById("overlayTeamsLink");
+  const teamsKicker = document.getElementById("teamsKicker");
+  if (schedAllChip) schedAllChip.textContent = "All (" + D.schedule.length + ")";
+  if (teamAllChip) teamAllChip.textContent = "All (" + D.teams.length + ")";
+  if (overlaySchedLink) overlaySchedLink.textContent = "Game Schedule (" + D.schedule.length + ")";
+  if (overlayTeamsLink) overlayTeamsLink.textContent = "Teams Played For (" + D.teams.length + ")";
+  if (teamsKicker) teamsKicker.textContent = D.teams.length + " CLUBS · ICE & ROLLER";
+
+  const findStat = function (shortLbl) {
+    const match = D.stats.items.find(function (it) { return it.shortLabel === shortLbl; });
+    return match ? match.value : "";
+  };
+  const bentoStatClub = document.getElementById("bentoStatClub");
+  const bentoStatVal = document.getElementById("bentoStatVal");
+  const bentoStatMeta = document.getElementById("bentoStatMeta");
+  if (bentoStatClub) bentoStatClub.textContent = D.stats.club.toUpperCase() + " · YTD";
+  if (bentoStatVal) bentoStatVal.textContent = findStat("SAVE %") || ".900";
+  if (bentoStatMeta) {
+    bentoStatMeta.textContent =
+      "Save Percentage · " +
+      (findStat("SHOTS") || "93") +
+      " Shots Faced · " +
+      (findStat("PIM") || "0:00") +
+      " PIM";
   }
 
   // Mobile Fullscreen Overlay

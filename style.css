@@ -46,58 +46,6 @@ a {
   padding: 0 1.25rem;
 }
 
-/* Switcher Bar */
-.switcher-bar {
-  background: var(--navy);
-  color: #f8fafc;
-  font-size: 0.78rem;
-}
-
-.switcher-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-top: 0.45rem;
-  padding-bottom: 0.45rem;
-  flex-wrap: wrap;
-}
-
-.sw-back {
-  color: #fcd34d;
-  text-decoration: none;
-  font-weight: 700;
-}
-
-.sw-pills {
-  display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-}
-
-.sw-pill {
-  text-decoration: none;
-  padding: 0.22rem 0.72rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #cbd5e1;
-  font-weight: 600;
-}
-
-.sw-pill.active {
-  background: var(--gold);
-  color: var(--navy);
-  border-color: var(--gold);
-}
-
-.sw-close {
-  background: transparent;
-  border: none;
-  color: #cbd5e1;
-  font-size: 1.15rem;
-  cursor: pointer;
-}
-
 /* Floating Pill Navbar */
 .nav-shell {
   position: sticky;
