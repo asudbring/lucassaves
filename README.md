@@ -21,4 +21,4 @@ Then open `http://localhost:8000/`.
 
 ## Quick Content Updates
 
-Almost all routine updates (stats, schedule games, awards, teams, bio, gear, links) are made in **`data/site-data.js`** directly on GitHub using the pencil (**Edit this file**) button. See **`docs/LucasSaves-Runbook.pdf`** for full step-by-step instructions and copy-paste templates.
+Routine updates (stats, schedule games, awards, teams, bio, gear, links) can be made either by asking **Google Antigravity** (`https://antigravity.google/download`) in plain English on your cloned fork, or by editing **`data/site-data.js`** directly on GitHub using the pencil (**Edit this file**) button. See **`docs/LucasSaves-Runbook.pdf`** for full step-by-step setup, Antigravity + GitHub connection instructions, and copy-paste templates.

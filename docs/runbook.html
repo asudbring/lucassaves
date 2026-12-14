@@ -590,8 +590,42 @@
     </tbody>
   </table>
 
+  <h3>Way 1 (Easiest): Make Updates With Google Antigravity AI</h3>
+  <p>Instead of editing code lines by hand, you can use <strong>Google Antigravity</strong> to read your plain-English instructions (and even drag-and-drop photos), make the exact edits to <code>data/site-data.js</code>, verify nothing broke, and push the update to GitHub for you.</p>
+
   <div class="step-box">
-    <div class="step-title"><span class="step-num">A</span> The 4-Step GitHub Web Editor Workflow (No Extra Software Needed)</div>
+    <div class="step-title"><span class="step-num">A</span> One-Time Setup: Install Antigravity &amp; Connect It to Your GitHub Fork</div>
+    <ol>
+      <li><strong>Install Google Antigravity:</strong> Download the desktop app for Windows or macOS from <code>https://antigravity.google/download</code>, install it, and sign in with your Google account.</li>
+      <li><strong>Connect Your Computer to GitHub (One Time):</strong>
+        <ul>
+          <li>Install <strong>Git</strong> (<code>https://git-scm.com</code>) and the <strong>GitHub CLI</strong> (<code>https://cli.github.com</code>). <em>(Tip: Once Antigravity is open, you can even ask it: "Check if Git and gh CLI are installed, and help me install them if not.")</em></li>
+          <li>Open Terminal (Mac) or PowerShell (Windows) and run: <code>gh auth login</code> → choose <strong>GitHub.com → HTTPS → Login with a web browser</strong> and approve access to your GitHub account.</li>
+          <li>Download your forked repo into a folder on your computer by running:<br>
+          <code>gh repo clone &lt;YOUR-USERNAME&gt;/lucassaves</code></li>
+        </ul>
+      </li>
+      <li><strong>Open the Project in Antigravity:</strong> In Antigravity's left sidebar, click <strong>+</strong> next to <strong>Projects</strong>, select the <code>lucassaves</code> folder you just cloned, and click <strong>Create</strong> (or Open).</li>
+    </ol>
+    <p style="font-size:8.4pt;color:#475569;margin:4px 0 0;">
+      <strong>Cloud Alternative (No Local Install — Google AI Pro / Ultra accounts):</strong> Open <code>https://antigravity.google.com</code> in any browser → click the project selector → choose <strong>Remote → GitHub Repositories</strong> → connect GitHub via OAuth and pick <code>&lt;YOUR-USERNAME&gt;/lucassaves</code>.
+    </p>
+  </div>
+
+  <div class="step-box">
+    <div class="step-title"><span class="step-num">B</span> How to Ask Antigravity to Update Your Website</div>
+    <p>Open a conversation inside your <code>lucassaves</code> project in Antigravity and type what you want in plain English. Always ask it to verify and push to GitHub when finished—once pushed, <code>www.lucassaves.com</code> updates automatically in 1–2 minutes.</p>
+    <ul style="margin-bottom:0;font-size:8.8pt;">
+      <li><strong>Update Stats:</strong> <em>"Update Lucas's Affton 16U A1 stats in data/site-data.js to 5-2-1, .918 save %, 2.85 GAA, 245 shots faced, 20 goals allowed, and push to GitHub."</em></li>
+      <li><strong>Update Schedule:</strong> <em>"Remove the completed December games from the schedule and add a Varsity game vs Triad on Feb 15, 2027 at 7:30 PM at R.P. Lumber Center, then verify and push."</em></li>
+      <li><strong>Add Photos / Awards (Drag &amp; Drop):</strong> Drag a trophy or game photo directly into the Antigravity chat box and type: <em>"Save this photo into assets/images/ and add a new 2027 tournament award using it, then push to GitHub."</em></li>
+      <li><strong>Swap Gear or Bio:</strong> <em>"Update Lucas's age to 15 and height to 5'8\" in data/site-data.js, and check that the site loads with no errors before pushing."</em></li>
+    </ul>
+  </div>
+
+  <h3>Way 2: Quick Manual Edits Directly on GitHub.com (No Software Needed)</h3>
+  <div class="step-box">
+    <div class="step-title"><span class="step-num">C</span> The 4-Step GitHub Web Editor Workflow</div>
     <ol>
       <li>Open your fork: <code>https://github.com/&lt;YOUR-USERNAME&gt;/lucassaves</code>.</li>
       <li>Click <strong><code>data</code></strong> → click <strong><code>site-data.js</code></strong>.</li>
@@ -705,6 +739,16 @@
         <li><strong>1-Click Rollback:</strong> Toggle <code>Lucas Saves Option 3</code> OFF in Wix Custom Code</li>
       </ul>
     </div>
+  </div>
+
+  <div class="step-box" style="margin-top:8px;">
+    <div class="step-title">Antigravity + GitHub Quick Reference</div>
+    <ul style="margin:0;font-size:8.6pt;">
+      <li><strong>Download Desktop App:</strong> <code>https://antigravity.google/download</code> &nbsp;|&nbsp; <strong>Cloud Web App (Pro/Ultra):</strong> <code>https://antigravity.google.com</code></li>
+      <li><strong>1-Time GitHub Login &amp; Clone:</strong> Run <code>gh auth login</code> (GitHub.com → HTTPS → Web browser), then <code>gh repo clone &lt;YOUR-USERNAME&gt;/lucassaves</code></li>
+      <li><strong>Open in Antigravity:</strong> Left sidebar <strong>Projects → +</strong> → select your cloned <code>lucassaves</code> folder</li>
+      <li><strong>Updating Workflow:</strong> Chat in plain English (or drag-and-drop photos into chat) → ask Antigravity to verify, commit, and push → Wix updates automatically in 1–2 min</li>
+    </ul>
   </div>
 
 </body>
